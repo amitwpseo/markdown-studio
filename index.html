@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markdown Studio</title>
+<style>
+:root{--bg:#f3f5f9;--paper:#fff;--ink:#202635;--muted:#687386;--line:#e4e8ef;--accent:#5865e8;--code:#f1f3f8;--shadow:0 12px 40px rgba(25,35,60,.08)}
+[data-theme="dark"]{--bg:#111521;--paper:#1a2030;--ink:#e8ecf5;--muted:#a4aec1;--line:#30394c;--accent:#9ba4ff;--code:#121827;--shadow:0 12px 40px rgba(0,0,0,.22)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:.2s}
+header{height:68px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1250px)/2));position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:-.5px;font-size:18px;display:flex;align-items:center;gap:10px}.logo{width:32px;height:32px;border-radius:10px;background:var(--accent);color:white;display:grid;place-items:center;font-weight:900}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,.filebtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:650;cursor:pointer;font-size:13px}button:hover,.filebtn:hover{border-color:var(--accent)}.primary{background:var(--accent);color:white;border-color:var(--accent)}input[type=file]{display:none}
+main{max-width:1250px;margin:30px auto;padding:0 22px}.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}.filename{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+aside,.document{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}aside{padding:18px;position:sticky;top:90px;max-height:calc(100vh - 115px);overflow:auto}aside h3{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:0 0 12px}#toc a{display:block;color:var(--muted);text-decoration:none;font-size:12px;padding:5px 7px;border-radius:6px;line-height:1.4}#toc a:hover{background:var(--code);color:var(--accent)}#toc .l3{padding-left:18px}
+.document{min-height:70vh;padding:clamp(26px,5vw,66px);overflow:hidden}.welcome{min-height:65vh;display:grid;place-items:center;text-align:center;color:var(--muted)}.welcome-inner{max-width:480px}.welcome-icon{font-size:48px;margin-bottom:12px}.welcome h1{color:var(--ink);font-size:28px;margin:0 0 8px}.welcome p{margin:0 0 20px}
+#content{font-size:16px;overflow-wrap:anywhere}#content h1,#content h2,#content h3,#content h4{line-height:1.25;letter-spacing:-.6px;color:var(--ink);margin:1.8em 0 .65em}#content h1{font-size:2.25em;margin-top:0;border-bottom:1px solid var(--line);padding-bottom:.45em}#content h2{font-size:1.65em;border-bottom:1px solid var(--line);padding-bottom:.35em}#content h3{font-size:1.3em}#content p{margin:0 0 1.1em}#content a{color:var(--accent);text-decoration:none}#content a:hover{text-decoration:underline}#content ul,#content ol{padding-left:1.6em;margin:.5em 0 1.25em}#content li{padding-left:.25em;margin:.25em 0}#content blockquote{margin:1.4em 0;padding:12px 18px;border-left:4px solid var(--accent);background:var(--code);border-radius:0 9px 9px 0;color:var(--muted)}#content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:.18em .4em;border-radius:5px;font-size:.88em}#content pre{background:var(--code);padding:18px;border:1px solid var(--line);border-radius:10px;overflow:auto;line-height:1.55}#content pre code{padding:0;background:none}#content table{border-collapse:collapse;width:100%;margin:1.3em 0;font-size:.92em;display:block;overflow-x:auto}#content th,#content td{border:1px solid var(--line);padding:10px 13px;text-align:left;min-width:100px}#content th{background:var(--code);font-weight:750}#content tr:nth-child(even) td{background:color-mix(in srgb,var(--code) 45%,transparent)}#content hr{border:0;border-top:1px solid var(--line);margin:2em 0}#content img{max-width:100%;height:auto;border-radius:10px}#content input[type=checkbox]{accent-color:var(--accent);margin-right:8px}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:16px;margin-top:20px;font-size:12px}.drop.over{border-color:var(--accent);background:var(--code)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:760px){main{padding:0 12px;margin:18px auto}.layout{grid-template-columns:1fr}aside{position:static;max-height:220px;order:2}.document{padding:25px 20px}.toolbar{align-items:flex-start;flex-direction:column}header{padding:0 14px}.brand{font-size:16px}}
+@media print{body{background:white;color:#111}header,.toolbar,aside,footer{display:none!important}main{max-width:none;margin:0;padding:0}.layout{display:block}.document{border:0;box-shadow:none;padding:0}#content{font-size:11pt}#content a{color:#111;text-decoration:underline}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo">M</span> Markdown Studio</div><div class="actions"><button id="themeBtn" title="Switch theme">☾ Theme</button><button id="printBtn">Print / PDF</button></div></header>
+<main>
+<div class="toolbar"><div><strong>Document preview</strong><div class="filename" id="filename">Open a Markdown file to get started</div></div><div class="actions"><label class="filebtn primary" for="fileInput">＋ Open .md file</label><input id="fileInput" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain"><button id="sampleBtn">Load sample</button></div></div>
+<div class="layout">
+<aside><h3>On this page</h3><nav id="toc"><span class="filename">Headings will appear here</span></nav><div class="drop" id="drop">Tip: You can also drag and drop a .md file anywhere on this page.</div></aside>
+<section class="document"><div id="welcome" class="welcome"><div class="welcome-inner"><div class="welcome-icon">✦</div><h1>Your Markdown, beautifully presented.</h1><p>Open a .md file to read it as a clean, polished document with headings, tables, lists and code blocks.</p><label class="filebtn primary" for="fileInput">Choose Markdown file</label></div></div><article id="content"></article></section>
+</div>
+</main><footer>Markdown Studio · Files are processed in your browser. Full Markdown rendering uses an internet connection; a basic offline renderer is included.</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), content=$('#content'), welcome=$('#welcome'), toc=$('#toc');
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function inline(s){s=esc(s);s=s.replace(/!\[([^\]]*)\]\((https?:\/\/[^ )]+)\)/g,'<img alt="$1" src="$2">');s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^ )]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');s=s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/__([^_]+)__/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/~~([^~]+)~~/g,'<del>$1</del>');return s;}
+function render(md){
+if (window.marked) {
+  const renderer = new marked.Renderer();
+  marked.setOptions({ gfm: true, breaks: false, headerIds: false, mangle: false });
+  content.innerHTML = marked.parse(md);
+  welcome.style.display='none'; content.style.display='block';
+  const headings = [...content.querySelectorAll('h1,h2,h3,h4,h5,h6')];
+  toc.innerHTML = headings.length ? headings.map((h,i) => {
+    const slug = 'section-' + i;
+    h.id = slug;
+    return `<a class="l${h.tagName.slice(1)}" href="#${slug}">${esc(h.textContent)}</a>`;
+  }).join('') : '<span class="filename">No headings found</span>';
+  return;
+}
+const lines=md.replace(/\r/g,'').split('\n');let out='',i=0,slugs=[],inList='',inQuote=false;
+function closeList(){if(inList){out+=`</${inList}>`;inList='';}}
+while(i<lines.length){let l=lines[i];
+if(/^```/.test(l)){closeList();let lang=l.slice(3).trim();i++;let code=[];while(i<lines.length&&!/^```/.test(lines[i]))code.push(lines[i++]);i++;out+=`<pre><code>${esc(code.join('\n'))}</code></pre>`;continue;}
+if(!l.trim()){closeList();i++;continue;}
+if(/^---+\s*$/.test(l)||/^\*\*\*\s*$/.test(l)){closeList();out+='<hr>';i++;continue;}
+let hm=l.match(/^(#{1,6})\s+(.+)$/);if(hm){closeList();let n=hm[1].length,t=hm[2].replace(/\s+#+\s*$/,'');let slug=t.toLowerCase().replace(/[^\w]+/g,'-').replace(/^-|-$/g,'')+'-'+slugs.length;slugs.push({n,t,slug});out+=`<h${n} id="${slug}">${inline(t)}</h${n}>`;i++;continue;}
+if(/^\s*>/.test(l)){closeList();let q=[];while(i<lines.length&&/^\s*>/.test(lines[i]))q.push(lines[i++].replace(/^\s*>\s?/,''));out+=`<blockquote>${q.map(x=>`<p>${inline(x)}</p>`).join('')}</blockquote>`;continue;}
+if(/^\s*\|/.test(l)&&i+1<lines.length&&/^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1])){closeList();let rows=[l];i+=2;while(i<lines.length&&/^\s*\|/.test(lines[i]))rows.push(lines[i++]);let cells=r=>r.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim());let head=cells(rows[0]);out+='<table><thead><tr>'+head.map(x=>`<th>${inline(x)}</th>`).join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+cells(r).map(x=>`<td>${inline(x)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';continue;}
+let ul=l.match(/^\s*[-*+]\s+(.*)$/),ol=l.match(/^\s*\d+[.)]\s+(.*)$/);if(ul||ol){let typ=ul?'ul':'ol';if(inList!==typ){closeList();out+=`<${typ}>`;inList=typ;}let val=(ul||ol)[1];if(/^\[([ xX])\]\s*/.test(val)){let checked=/^\[[xX]\]/.test(val);val=val.replace(/^\[([ xX])\]\s*/,'');out+=`<li><input type="checkbox" disabled ${checked?'checked':''}>${inline(val)}</li>`;}else out+=`<li>${inline(val)}</li>`;i++;continue;}
+closeList();if(/^</.test(l)){out+=`<p>${inline(l)}</p>`;i++;continue;}
+let para=[l];i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,6})\s|^```|^\s*>|^\s*[-*+]\s|^\s*\d+[.)]\s|^\s*\|/.test(lines[i]))para.push(lines[i++]);out+=`<p>${inline(para.join(' '))}</p>`;
+}
+closeList();content.innerHTML=out;welcome.style.display='none';content.style.display='block';toc.innerHTML=slugs.length?slugs.map(x=>`<a class="l${x.n}" href="#${x.slug}">${esc(x.t)}</a>`).join(''):'<span class="filename">No headings found</span>';
+}
+content.style.display='none';
+function loadFile(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{render(String(reader.result));$('#filename').textContent=file.name;document.title=file.name+' · Markdown Studio';};reader.readAsText(file);}
+$('#fileInput').addEventListener('change',e=>loadFile(e.target.files[0]));
+$('#themeBtn').onclick=()=>{let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('#themeBtn').textContent=dark?'☀ Light':'☾ Theme';};
+$('#printBtn').onclick=()=>window.print();
+$('#sampleBtn').onclick=()=>{const sample=`# SEO Performance Report\n\nA clean, readable way to view your Markdown documents.\n\n## Executive summary\n\nThis is a **sample report**. Open your own Markdown file to replace it.\n\n> Key takeaway: headings, tables, lists and code blocks are rendered in a document-style layout.\n\n## Keyword performance\n\n| Keyword | Impressions | Position | Clicks |\n|---|---:|---:|---:|\n| christmas light installation | 1,878 | 58 | 4 |\n| holiday lighting installation | 685 | 65 | 2 |\n| christmas light hanging service | 299 | 38 | 3 |\n\n## Action plan\n\n1. Review pages with high impressions.\n2. Improve relevant page content.\n3. Check technical SEO issues.\n\n### Checklist\n\n- [x] Review Search Console data\n- [ ] Update page titles\n- [ ] Check canonical URLs\n\n## Code example\n\n\`\`\`html\n<h1>Hello Markdown</h1>\n\`\`\`\n\n---\n\n*Report generated with Markdown Studio.*`;render(sample);$('#filename').textContent='Sample SEO report.md';};
+const drop=$('#drop');['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));document.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f&&(/\.(md|markdown|txt)$/i).test(f.name))loadFile(f);});
+</script>
+</body></html>
