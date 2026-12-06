@@ -12,9 +12,6 @@
 
 <br />
 
-<!-- Replace the path below with a screenshot or GIF of your app -->
-<img src="assets/preview.png" alt="Markdown Studio Preview" width="850" />
-
 </div>
 
 ---
